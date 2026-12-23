@@ -329,7 +329,12 @@ footer a:hover { color: #F59E0B; }
 }
 
 @media (max-width: 640px) {
-    .hero h1 { font-size: 1.7rem; }
+    .nav-wrap { padding: 12px 16px; gap: 12px; }
+    .hero { padding: 42px 16px; }
+    .hero h1 { font-size: 1.65rem; }
+    .hero p { font-size: 0.96rem; margin-bottom: 22px; }
     .product-main, .inquiry-box { padding: 20px; }
-    nav ul { gap: 12px; font-size: 0.86rem; }
+    nav ul { gap: 10px 14px; }
+    nav a { font-size: 0.86rem; }
+    nav a.nav-cta { padding: 5px 12px; }
 }
