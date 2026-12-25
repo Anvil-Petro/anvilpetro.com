@@ -262,7 +262,7 @@ section { padding: 48px 0; }
 /* Spec Tables */
 .table-wrap { overflow-x: auto; margin: 16px 0 10px; }
 table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--white); min-width: 580px; }
-th, td { border: 1px solid #CBD5E1; padding: 10px 12px; text-align: left; }
+th, td { border: 1px solid #CBD5E1; padding: 10px 12px; text-align: center; }
 th { background: var(--navy); color: var(--white); font-weight: 600; }
 tr:nth-child(even) { background: #F8FAFC; }
 
