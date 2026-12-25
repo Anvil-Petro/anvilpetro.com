@@ -9,7 +9,16 @@
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
     <link rel="stylesheet" href="../style.css">
     <style>
-        /* 经典沉浸式工艺视频展示块 */
+        /* 底部 3 张实物附图横排展示区 */
+        .bottom-gallery-section { margin: 36px 0; background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 24px; }
+        .bottom-gallery-section h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 16px; border-left: 4px solid var(--amber); padding-left: 10px; }
+        .gallery-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .gallery-item { background: #0E2A47; border-radius: 4px; overflow: hidden; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        @media (max-width: 768px) {
+            .gallery-grid-3 { grid-template-columns: 1fr; }
+        }
+        /* 厂房工艺实拍视频模块 */
         .process-video-box { margin: 36px 0; background: #0B233D; border-radius: 6px; padding: 24px; color: #fff; text-align: center; border-top: 4px solid var(--amber); }
         .process-video-box h3 { font-size: 1.25rem; margin-bottom: 8px; color: #fff; }
         .process-video-box p { font-size: 0.9rem; color: #94A3B8; margin-bottom: 18px; }
@@ -48,7 +57,7 @@
 
     <article class="product-main">
         <div class="product-intro">
-            <!-- 左上角单张大图（经典左图右文） -->
+            <!-- 左上角经典单张主图 -->
             <div class="product-img">
                 <img src="../images/stamped-cable-protector.jpg" alt="Stamped Steel ESP Cable Protector" onerror="this.parentElement.classList.add('missing')">
                 <div class="img-placeholder">
@@ -70,6 +79,25 @@
                     <li><strong>Locking Design:</strong> High-strength bolt-on, wedge-lock, or captive-pin quick-install designs</li>
                 </ul>
                 <a href="#rfq" class="btn">Request Custom Sizing &amp; Pricing</a>
+            </div>
+        </div>
+
+        <!-- 下方 3 张实物/车间附图横排展示区 -->
+        <div class="bottom-gallery-section">
+            <h3>Factory &amp; Product Gallery</h3>
+            <div class="gallery-grid-3">
+                <div class="gallery-item">
+                    <img src="../images/stamped-cable-protector-detail-1.jpg" alt="Factory Warehouse View 1" onerror="this.parentElement.classList.add('missing')">
+                    <div class="img-placeholder"><small>Warehouse View 1</small></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="../images/stamped-cable-protector-detail-2.jpg" alt="Factory Warehouse View 2" onerror="this.parentElement.classList.add('missing')">
+                    <div class="img-placeholder"><small>Warehouse View 2</small></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="../images/stamped-cable-protector-detail-3.jpg" alt="Crating &amp; Dispatch View" onerror="this.parentElement.classList.add('missing')">
+                    <div class="img-placeholder"><small>Crating &amp; Dispatch</small></div>
+                </div>
             </div>
         </div>
 
