@@ -232,7 +232,7 @@ section { padding: 48px 0; }
     padding: 32px;
     margin-bottom: 32px;
 }
-.product-intro { display: flex; gap: 32px; flex-wrap: wrap; margin-bottom: 36px; align-items: flex-start; }
+.product-intro { display: flex; gap: 32px; flex-wrap: wrap; margin-bottom: 36px; align-items: center; }
 .product-img {
     flex: 1 1 340px;
     aspect-ratio: 4 / 3;
