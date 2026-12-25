@@ -9,21 +9,35 @@
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
     <link rel="stylesheet" href="../style.css">
     <style>
-        /* 底部 3 张实物附图横排展示区 */
-        .bottom-gallery-section { margin: 36px 0; background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 24px; }
-        .bottom-gallery-section h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 16px; border-left: 4px solid var(--amber); padding-left: 10px; }
-        .gallery-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-        .gallery-item { background: #0E2A47; border-radius: 4px; overflow: hidden; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); }
-        .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        @media (max-width: 768px) {
-            .gallery-grid-3 { grid-template-columns: 1fr; }
-        }
-        /* 厂房工艺实拍视频模块 */
+        .product-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+        .gallery-thumb { aspect-ratio: 4 / 3; background: #0E2A47; border-radius: 4px; overflow: hidden; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+        .gallery-thumb:hover { border-color: var(--amber); }
+        .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        
         .process-video-box { margin: 36px 0; background: #0B233D; border-radius: 6px; padding: 24px; color: #fff; text-align: center; border-top: 4px solid var(--amber); }
         .process-video-box h3 { font-size: 1.25rem; margin-bottom: 8px; color: #fff; }
         .process-video-box p { font-size: 0.9rem; color: #94A3B8; margin-bottom: 18px; }
-        .video-wrapper { max-width: 720px; margin: 0 auto; border-radius: 4px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.3); background: #000; }
-        .video-wrapper video { width: 100%; height: auto; display: block; }
+        
+        /* 升级后的自适应安全高度视频框 */
+        .video-wrapper {
+            max-width: 650px;
+            max-height: 450px;
+            margin: 0 auto;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            max-height: 450px;
+            object-fit: contain;
+            display: block;
+        }
     </style>
 </head>
 <body>
