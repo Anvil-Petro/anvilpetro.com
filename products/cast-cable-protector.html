@@ -9,11 +9,21 @@
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
     <link rel="stylesheet" href="../style.css">
     <style>
-        /* 主图 + 3张详情附图（共4列整齐排列） */
-        .product-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
-        .gallery-thumb { aspect-ratio: 4 / 3; background: #0E2A47; border-radius: 4px; overflow: hidden; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
-        .gallery-thumb:hover { border-color: var(--amber); }
-        .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        /* 底部 3 张实物附图横排展示区 */
+        .bottom-gallery-section { margin: 36px 0; background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 24px; }
+        .bottom-gallery-section h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 16px; border-left: 4px solid var(--amber); padding-left: 10px; }
+        .gallery-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .gallery-item { background: #0E2A47; border-radius: 4px; overflow: hidden; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        @media (max-width: 768px) {
+            .gallery-grid-3 { grid-template-columns: 1fr; }
+        }
+        /* 厂房工艺实拍视频模块 */
+        .process-video-box { margin: 36px 0; background: #0B233D; border-radius: 6px; padding: 24px; color: #fff; text-align: center; border-top: 4px solid var(--amber); }
+        .process-video-box h3 { font-size: 1.25rem; margin-bottom: 8px; color: #fff; }
+        .process-video-box p { font-size: 0.9rem; color: #94A3B8; margin-bottom: 18px; }
+        .video-wrapper { max-width: 720px; margin: 0 auto; border-radius: 4px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.3); background: #000; }
+        .video-wrapper video { width: 100%; height: auto; display: block; }
     </style>
 </head>
 <body>
@@ -47,33 +57,17 @@
 
     <article class="product-main">
         <div class="product-intro">
-            <div class="product-img-box">
-                <!-- 网页默认显示的主图 -->
-                <div class="product-img" id="main-img-container">
-                    <img id="active-img" src="../images/cast-cable-protector.jpg" alt="Cast Steel Cross-Coupling Cable Protector (Large Size Range)" onerror="this.parentElement.classList.add('missing')">
-                    <div class="img-placeholder">
-                        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.6"><path d="M12 2L20 7V17L12 22L4 17V7L12 2Z"/><circle cx="12" cy="12" r="3"/></svg>
-                        <span>Cast Cable Protector</span>
-                        <small>Photo Coming Soon</small>
-                    </div>
-                </div>
-                <!-- 底部缩略图栏：1张主图 + 3张详情附图 (-detail-1 ~ 3) -->
-                <div class="product-gallery">
-                    <div class="gallery-thumb" onclick="switchImg('../images/cast-cable-protector.jpg')">
-                        <img src="../images/cast-cable-protector.jpg" alt="Main Cover" onerror="this.style.display='none'">
-                    </div>
-                    <div class="gallery-thumb" onclick="switchImg('../images/cast-cable-protector-detail-1.jpg')">
-                        <img src="../images/cast-cable-protector-detail-1.jpg" alt="Detail 1" onerror="this.style.display='none'">
-                    </div>
-                    <div class="gallery-thumb" onclick="switchImg('../images/cast-cable-protector-detail-2.jpg')">
-                        <img src="../images/cast-cable-protector-detail-2.jpg" alt="Detail 2" onerror="this.style.display='none'">
-                    </div>
-                    <div class="gallery-thumb" onclick="switchImg('../images/cast-cable-protector-detail-3.jpg')">
-                        <img src="../images/cast-cable-protector-detail-3.jpg" alt="Detail 3" onerror="this.style.display='none'">
-                    </div>
+            <!-- 左上角主图 -->
+            <div class="product-img">
+                <img src="../images/cast-cable-protector.jpg" alt="Cast Steel Cross-Coupling Cable Protector (Large Size Range)" onerror="this.parentElement.classList.add('missing')">
+                <div class="img-placeholder">
+                    <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.6"><path d="M12 2L20 7V17L12 22L4 17V7L12 2Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Cast Cable Protector</span>
+                    <small>Photo Coming Soon</small>
                 </div>
             </div>
 
+            <!-- 右侧产品文字介绍 -->
             <div class="product-summary">
                 <h1>Heavy-Duty Cast Cable Protector (Up to 8-5/8&quot;)</h1>
                 <p class="lead">Robust precision-cast cross-coupling protectors designed for extreme axial slip, radial crush, and high-load directional wells. Engineered to accommodate standard tubing as well as large-diameter casing sizes (7&quot; and 8-5/8&quot;) frequently required in high-capacity completions.</p>
@@ -85,6 +79,37 @@
                     <li><strong>Inspection Options:</strong> Load/slip testing, MPI, and EN 10204 3.1 material certificates</li>
                 </ul>
                 <a href="#rfq" class="btn">Request Drawing Match &amp; Quote</a>
+            </div>
+        </div>
+
+        <!-- 下方 3 张实物附图横排展示区 -->
+        <div class="bottom-gallery-section">
+            <h3>Factory &amp; Product Gallery</h3>
+            <div class="gallery-grid-3">
+                <div class="gallery-item">
+                    <img src="../images/cast-cable-protector-detail-1.jpg" alt="Cast Protector View 1" onerror="this.parentElement.classList.add('missing')">
+                    <div class="img-placeholder"><small>Detail View 1</small></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="../images/cast-cable-protector-detail-2.jpg" alt="Cast Protector View 2" onerror="this.parentElement.classList.add('missing')">
+                    <div class="img-placeholder"><small>Detail View 2</small></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="../images/cast-cable-protector-detail-3.jpg" alt="Cast Protector View 3" onerror="this.parentElement.classList.add('missing')">
+                    <div class="img-placeholder"><small>Detail View 3</small></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 铸造工艺实拍视频模块 -->
+        <div class="process-video-box">
+            <h3>Factory Casting &amp; Production Process</h3>
+            <p>Watch our heavy-duty steel casting and machining production lines.</p>
+            <div class="video-wrapper">
+                <video controls autoplay muted loop playsinline>
+                    <source src="../images/cast-cable-protector.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
             </div>
         </div>
 
@@ -204,9 +229,6 @@
 </footer>
 
 <script>
-function switchImg(src) {
-    document.getElementById('active-img').src = src;
-}
 const form = document.getElementById('inquiry-form');
 const statusMsg = document.getElementById('form-status');
 form.addEventListener('submit', async function (e) {
