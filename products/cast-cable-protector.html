@@ -8,6 +8,13 @@
     <link rel="canonical" href="https://anvilpetro.com/products/cast-cable-protector.html">
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
     <link rel="stylesheet" href="../style.css">
+    <style>
+        /* 主图 + 3张详情附图（共4列整齐排列） */
+        .product-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+        .gallery-thumb { aspect-ratio: 4 / 3; background: #0E2A47; border-radius: 4px; overflow: hidden; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+        .gallery-thumb:hover { border-color: var(--amber); }
+        .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    </style>
 </head>
 <body>
 
@@ -40,14 +47,33 @@
 
     <article class="product-main">
         <div class="product-intro">
-            <div class="product-img">
-                <img src="../images/cast-cable-protector.jpg" alt="Cast Steel Cross-Coupling Cable Protector (Large Size Range)" onerror="this.parentElement.classList.add('missing')">
-                <div class="img-placeholder">
-                    <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.6"><path d="M12 2L20 7V17L12 22L4 17V7L12 2Z"/><circle cx="12" cy="12" r="3"/></svg>
-                    <span>Cast Cable Protector</span>
-                    <small>Photo Coming Soon</small>
+            <div class="product-img-box">
+                <!-- 网页默认显示的主图 -->
+                <div class="product-img" id="main-img-container">
+                    <img id="active-img" src="../images/cast-cable-protector.jpg" alt="Cast Steel Cross-Coupling Cable Protector (Large Size Range)" onerror="this.parentElement.classList.add('missing')">
+                    <div class="img-placeholder">
+                        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.6"><path d="M12 2L20 7V17L12 22L4 17V7L12 2Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <span>Cast Cable Protector</span>
+                        <small>Photo Coming Soon</small>
+                    </div>
+                </div>
+                <!-- 底部缩略图栏：1张主图 + 3张详情附图 (-detail-1 ~ 3) -->
+                <div class="product-gallery">
+                    <div class="gallery-thumb" onclick="switchImg('../images/cast-cable-protector.jpg')">
+                        <img src="../images/cast-cable-protector.jpg" alt="Main Cover" onerror="this.style.display='none'">
+                    </div>
+                    <div class="gallery-thumb" onclick="switchImg('../images/cast-cable-protector-detail-1.jpg')">
+                        <img src="../images/cast-cable-protector-detail-1.jpg" alt="Detail 1" onerror="this.style.display='none'">
+                    </div>
+                    <div class="gallery-thumb" onclick="switchImg('../images/cast-cable-protector-detail-2.jpg')">
+                        <img src="../images/cast-cable-protector-detail-2.jpg" alt="Detail 2" onerror="this.style.display='none'">
+                    </div>
+                    <div class="gallery-thumb" onclick="switchImg('../images/cast-cable-protector-detail-3.jpg')">
+                        <img src="../images/cast-cable-protector-detail-3.jpg" alt="Detail 3" onerror="this.style.display='none'">
+                    </div>
                 </div>
             </div>
+
             <div class="product-summary">
                 <h1>Heavy-Duty Cast Cable Protector (Up to 8-5/8&quot;)</h1>
                 <p class="lead">Robust precision-cast cross-coupling protectors designed for extreme axial slip, radial crush, and high-load directional wells. Engineered to accommodate standard tubing as well as large-diameter casing sizes (7&quot; and 8-5/8&quot;) frequently required in high-capacity completions.</p>
@@ -178,6 +204,9 @@
 </footer>
 
 <script>
+function switchImg(src) {
+    document.getElementById('active-img').src = src;
+}
 const form = document.getElementById('inquiry-form');
 const statusMsg = document.getElementById('form-status');
 form.addEventListener('submit', async function (e) {
@@ -198,7 +227,8 @@ form.addEventListener('submit', async function (e) {
         statusMsg.textContent = 'Network error. Please email sales@anvilpetro.com directly.';
         statusMsg.style.color = '#B91C1C';
     } finally {
-        btn.disabled = false; btn.textContent = 'Send Inquiry';
+        btn.disabled = false;
+        btn.textContent = 'Send Inquiry';
     }
 });
 </script>
