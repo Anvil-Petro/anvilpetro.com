@@ -8,6 +8,19 @@
     <link rel="canonical" href="https://anvilpetro.com/products/sucker-rod.html">
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
     <link rel="stylesheet" href="../style.css">
+    <style>
+        /* 下方 3 张实物附图横排展示区 */
+        .bottom-gallery-section { margin: 36px 0; background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 24px; }
+        .bottom-gallery-section h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 16px; border-left: 4px solid var(--amber); padding-left: 10px; }
+        .gallery-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .gallery-item { background: #0E2A47; border-radius: 4px; overflow: hidden; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); position: relative; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .gallery-item.missing img { display: none; }
+        .gallery-item.missing .img-placeholder { display: flex; }
+        @media (max-width: 768px) {
+            .gallery-grid-3 { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
 
@@ -40,6 +53,7 @@
 
     <article class="product-main">
         <div class="product-intro">
+            <!-- 左侧主图 -->
             <div class="product-img">
                 <img src="../images/sucker-rod.jpg" alt="API 11B Steel Sucker Rod Bundles" onerror="this.parentElement.classList.add('missing')">
                 <div class="img-placeholder">
@@ -48,6 +62,8 @@
                     <small>Photo Coming Soon</small>
                 </div>
             </div>
+
+            <!-- 右侧产品文字介绍 -->
             <div class="product-summary">
                 <h1>API 11B Sucker Rod &amp; Accessories</h1>
                 <p class="lead">Forged-upset steel sucker rods engineered for fatigue durability in onshore beam-pump artificial lift strings, supplied complete with Class T or Spray Metal (SM) couplings and thread protectors.</p>
@@ -59,6 +75,25 @@
                     <li><strong>Accessories:</strong> Full-size &amp; slimhole couplings (Class T / SM), polished rods, rod centralizers</li>
                 </ul>
                 <a href="#rfq" class="btn">Request Sucker Rod Quote</a>
+            </div>
+        </div>
+
+        <!-- 下方 3 张实物附图横排展示区 -->
+        <div class="bottom-gallery-section">
+            <h3>Manufacturing &amp; Export Packaging Gallery</h3>
+            <div class="gallery-grid-3">
+                <div class="gallery-item">
+                    <img src="../images/sucker-rod-detail-1.jpg" alt="Sucker Rod Threading &amp; Inspection Detail 1" onerror="this.parentElement.classList.add('missing')">
+                    <div class="img-placeholder"><small>Detail View 1</small></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="../images/sucker-rod-detail-2.jpg" alt="Sucker Rod Finished Inventory Detail 2" onerror="this.parentElement.classList.add('missing')">
+                    <div class="img-placeholder"><small>Detail View 2</small></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="../images/sucker-rod-detail-3.jpg" alt="Sucker Rod Steel Packaging Racks Detail 3" onerror="this.parentElement.classList.add('missing')">
+                    <div class="img-placeholder"><small>Detail View 3</small></div>
+                </div>
             </div>
         </div>
 
@@ -138,8 +173,8 @@
         <div class="related-bar">
             <strong>Related Products:</strong>
             <a href="pumping-unit.html">Pumping Unit</a> &nbsp;|&nbsp;
-            <a href="sucker-rod-pump.html">Sucker Rod Pump</a> &nbsp;|&nbsp;
-            <a href="stamped-cable-protector.html">Stamped Cable Protector</a>
+            <a href="crossover-sub.html">Crossover Sub</a> &nbsp;|&nbsp;
+            <a href="drilling-jar.html">Drilling Jar</a>
         </div>
     </article>
 
