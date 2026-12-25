@@ -9,11 +9,7 @@
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
     <link rel="stylesheet" href="../style.css">
     <style>
-        /* 主图 + 3张详情附图（共4列整齐排列） */
-        .product-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
-        .gallery-thumb { aspect-ratio: 4 / 3; background: #0E2A47; border-radius: 4px; overflow: hidden; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
-        .gallery-thumb:hover { border-color: var(--amber); }
-        .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        /* 经典沉浸式工艺视频展示块 */
         .process-video-box { margin: 36px 0; background: #0B233D; border-radius: 6px; padding: 24px; color: #fff; text-align: center; border-top: 4px solid var(--amber); }
         .process-video-box h3 { font-size: 1.25rem; margin-bottom: 8px; color: #fff; }
         .process-video-box p { font-size: 0.9rem; color: #94A3B8; margin-bottom: 18px; }
@@ -52,33 +48,17 @@
 
     <article class="product-main">
         <div class="product-intro">
-            <div class="product-img-box">
-                <!-- 网页默认显示的主图 -->
-                <div class="product-img" id="main-img-container">
-                    <img id="active-img" src="../images/stamped-cable-protector.jpg" alt="Stamped Steel ESP Cable Protector" onerror="this.parentElement.classList.add('missing')">
-                    <div class="img-placeholder">
-                        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
-                        <span>Stamped Cable Protector</span>
-                        <small>Photo Coming Soon</small>
-                    </div>
-                </div>
-                <!-- 底部缩略图栏：1张主图 + 3张详情附图 (-detail-1 ~ 3) -->
-                <div class="product-gallery">
-                    <div class="gallery-thumb" onclick="switchImg('../images/stamped-cable-protector.jpg')">
-                        <img src="../images/stamped-cable-protector.jpg" alt="Main Cover" onerror="this.style.display='none'">
-                    </div>
-                    <div class="gallery-thumb" onclick="switchImg('../images/stamped-cable-protector-detail-1.jpg')">
-                        <img src="../images/stamped-cable-protector-detail-1.jpg" alt="Detail 1" onerror="this.style.display='none'">
-                    </div>
-                    <div class="gallery-thumb" onclick="switchImg('../images/stamped-cable-protector-detail-2.jpg')">
-                        <img src="../images/stamped-cable-protector-detail-2.jpg" alt="Detail 2" onerror="this.style.display='none'">
-                    </div>
-                    <div class="gallery-thumb" onclick="switchImg('../images/stamped-cable-protector-detail-3.jpg')">
-                        <img src="../images/stamped-cable-protector-detail-3.jpg" alt="Detail 3" onerror="this.style.display='none'">
-                    </div>
+            <!-- 左上角单张大图（经典左图右文） -->
+            <div class="product-img">
+                <img src="../images/stamped-cable-protector.jpg" alt="Stamped Steel ESP Cable Protector" onerror="this.parentElement.classList.add('missing')">
+                <div class="img-placeholder">
+                    <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+                    <span>Stamped Cable Protector</span>
+                    <small>Photo Coming Soon</small>
                 </div>
             </div>
 
+            <!-- 右侧产品详细介绍 -->
             <div class="product-summary">
                 <h1>Stamped ESP Cable Protector</h1>
                 <p class="lead">Cold-formed stamped steel cable protectors engineered to shield flat, round, and capillary ESP power cables against casing abrasion, impact, and torque stress during tubing run-in and pulling operations.</p>
@@ -226,9 +206,6 @@
 </footer>
 
 <script>
-function switchImg(src) {
-    document.getElementById('active-img').src = src;
-}
 const form = document.getElementById('inquiry-form');
 const statusMsg = document.getElementById('form-status');
 form.addEventListener('submit', async function (e) {
