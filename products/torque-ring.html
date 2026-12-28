@@ -9,10 +9,17 @@
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
     <link rel="stylesheet" href="../style.css">
     <style>
-        .torque-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0; }
-        .torque-img-card { background: #0E2A47; border-radius: 6px; overflow: hidden; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; }
-        .torque-img-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .torque-img-card.missing img { display: none; }
+        /* 下方 3 张实物图画廊（与全站统一：电脑端 3 列横排，手机端 1 列竖排） */
+        .bottom-gallery-section { margin: 36px 0; background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 24px; }
+        .bottom-gallery-section h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 16px; border-left: 4px solid var(--amber); padding-left: 10px; }
+        .gallery-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .gallery-item { background: #0E2A47; border-radius: 4px; overflow: hidden; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); position: relative; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .gallery-item.missing img { display: none; }
+        .gallery-item.missing .img-placeholder { display: flex; }
+        @media (max-width: 768px) {
+            .gallery-grid-3 { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -73,18 +80,21 @@
             The LX-OTR torque ring is installed in the correct coupling center position to stop the rotary connection of thread transition. By filling the gap between the two pipe ends, it provides a smooth internal transition, prevents eddy currents from high-speed fluids, protects threads from harmful fluid corrosion, and improves overall bending, compression, and torsion resistance.
         </p>
 
-        <div class="torque-gallery" style="grid-template-columns: repeat(3, 1fr);">
-            <div class="torque-img-card">
-                <img src="../images/torque-ring-drawing.jpg" alt="OTR Torque Ring Casing Coupling Assembly Principle" onerror="this.parentElement.classList.add('missing')">
-                <div class="img-placeholder" style="background:#0B233D;"><small style="color:#F59E0B">Assembly Principle</small></div>
-            </div>
-            <div class="torque-img-card">
-                <img src="../images/torque-ring-tool-1.jpg" alt="Special Hydraulic Installation Tool View 1" onerror="this.parentElement.classList.add('missing')">
-                <div class="img-placeholder" style="background:#0B233D;"><small style="color:#F59E0B">Installation Tool (1)</small></div>
-            </div>
-            <div class="torque-img-card">
-                <img src="../images/torque-ring-tool-2.jpg" alt="Special Hydraulic Installation Tool View 2" onerror="this.parentElement.classList.add('missing')">
-                <div class="img-placeholder" style="background:#0B233D;"><small style="color:#F59E0B">Installation Tool (2)</small></div>
+        <div class="bottom-gallery-section">
+            <h3>Assembly Principle &amp; Installation Tools</h3>
+            <div class="gallery-grid-3">
+                <div class="gallery-item">
+                    <img src="../images/torque-ring-drawing.jpg" alt="OTR Torque Ring Casing Coupling Assembly Principle" onerror="this.parentElement.classList.add('missing')">
+                    <div class="img-placeholder"><small>Assembly Principle</small></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="../images/torque-ring-tool-1.jpg" alt="Special Hydraulic Installation Tool View 1" onerror="this.parentElement.classList.add('missing')">
+                    <div class="img-placeholder"><small>Installation Tool (1)</small></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="../images/torque-ring-tool-2.jpg" alt="Special Hydraulic Installation Tool View 2" onerror="this.parentElement.classList.add('missing')">
+                    <div class="img-placeholder"><small>Installation Tool (2)</small></div>
+                </div>
             </div>
         </div>
 
@@ -206,7 +216,7 @@ form.addEventListener('submit', async function (e) {
         }
     } catch (err) {
         statusMsg.textContent = 'Network error. Please email sales@anvilpetro.com directly.';
-        statusNav.style.color = '#B91C1C';
+        statusMsg.style.color = '#B91C1C';
     } finally {
         btn.disabled = false;
         btn.textContent = 'Send Inquiry';
